@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Lavados El Chuy </title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <!-- BARRA DE ARRIBA -->
+    <header>
+        <div class="logo">🚗 Auto Lavados El Chuy</div>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#paquetes">Paquetes</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+        <button class="btn-carrito" onclick="verCarrito()">🛒 Carrito (<span id="contador">0</span>)</button>
+    </header>
+
+    <!-- PORTADA CON IMAGEN DE FONDO -->
+    <section class="portada" id="inicio">
+        <div class="texto-portada">
+            <h1>Tu carro como nuevo en 30 minutos</h1>
+            <p>En Auto Lavados El Chuy te dejamos tu carro brillando. Lavado, aspirado, encerado y detallado. Reserva en línea y sin hacer fila.</p>
+            <a href="#paquetes" class="btn-principal">Ver Paquetes</a>
+            <a href="#reservar" class="btn-secundario">Reservar Ahora</a>
+        </div>
+    </section>
+
+    <!-- VENTAJAS -->
+    <section class="ventajas">
+        <div class="ventaja">
+            <h3>⚡ Rápido</h3>
+            <p>Servicio express en menos de 30 minutos.</p>
+        </div>
+        <div class="ventaja">
+            <h3>💧 Sin rayones</h3>
+            <p>Usamos espuma especial y trapos de microfibra.</p>
+        </div>
+        <div class="ventaja">
+            <h3>💲 Precio justo</h3>
+            <p>Pagas en línea o al recoger tu carro.</p>
+        </div>
+        <div class="ventaja">
+            <h3>📍 Fácil de llegar</h3>
+            <p>Estamos en el centro, con estacionamiento gratis.</p>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="seccion" id="servicios">
+        <h2>Nuestros Servicios</h2>
+        <p class="subtitulo">Elige lo que tu carro necesita</p>
+
+        <div class="contenedor-tarjetas">
+            <div class="tarjeta">
+                <img src="https://images.pexels.com/photos/3354648/pexels-photo-3354648.jpeg?auto=compress&cs=tinysrgb&w=600"    alt="Lavado Básico">
+                <h3>Lavado Básico</h3>
+                <p>Lavado exterior con espuma, enjuague y secado. Limpieza de vidrios y llantas.</p>
+                <p class="precio">$80 MXN</p>
+                <button onclick="agregar('Lavado Básico', 80)">Agregar al carrito</button>
+            </div>
+
+            <div class="tarjeta">
+                <img src="https://images.pexels.com/photos/3807277/pexels-photo-3807277.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Lavado Premium">
+                <h3>Lavado Premium</h3>
+                <p>Todo lo del básico + aspirado interior, limpieza de tablero, puertas y aromatizante.</p>
+                <p class="precio">$150 MXN</p>
+                <button onclick="agregar('Lavado Premium', 150)">Agregar al carrito</button>
+            </div>
+
+            <div class="tarjeta">
+                <img src="https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Lavado Deluxe">
+                <h3>Lavado Deluxe</h3>
+                <p>Todo lo del premium + encerado, abrillantado de llantas y limpieza de motor.</p>
+                <p class="precio">$250 MXN</p>
+                <button onclick="agregar('Lavado Deluxe', 250)">Agregar al carrito</button>
+            </div>
+
+            <div class="tarjeta">
+                <img src="https://images.pexels.com/photos/6870321/pexels-photo-6870321.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Detallado Interior">
+                <h3>Detallado Interior</h3>
+                <p>Limpieza profunda de asientos, alfombras, techo y costuras. Ideal para carros con niños o mascotas.</p>
+                <p class="precio">$300 MXN</p>
+                <button onclick="agregar('Detallado Interior', 300)">Agregar al carrito</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAQUETES -->
+    <section class="seccion gris" id="paquetes">
+        <h2>Paquetes Mensuales</h2>
+        <p class="subtitulo">Si vienes seguido, te conviene más</p>
+        <div class="contenedor-tarjetas">
+            <div class="tarjeta paquete">
+                <h3>Paquete Semanal</h3>
+                <p>4 lavados básicos al mes</p>
+                <p class="precio">$260 MXN</p>
+                <ul>
+                    <li>✔ 4 lavados</li>
+                    <li>✔ Sin cita previa</li>
+                    <li>✔ Aspirado gratis</li>
+                </ul>
+                <button onclick="agregar('Paquete Semanal', 260)">Comprar Paquete</button>
+            </div>
+            <div class="tarjeta paquete destacado">
+                <h3>Paquete Premium ⭐</h3>
+                <p>4 lavados premium al mes</p>
+                <p class="precio">$450 MXN</p>
+                <ul>
+                    <li>✔ 4 lavados premium</li>
+                    <li>✔ 1 encerado gratis</li>
+                    <li>✔ Fila preferencial</li>
+                </ul>
+                <button onclick="agregar('Paquete Premium', 450)">Comprar Paquete</button>
+            </div>
+            <div class="tarjeta paquete">
+                <h3>Paquete Familiar</h3>
+                <p>Para 2 carros</p>
+                <p class="precio">$700 MXN</p>
+                <ul>
+                    <li>✔ 8 lavados al mes</li>
+                    <li>✔ 2 carros diferentes</li>
+                    <li>✔ Aromatizante gratis</li>
+                </ul>
+                <button onclick="agregar('Paquete Familiar', 700)">Comprar Paquete</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section class="seccion" id="nosotros">
+        <h2>Sobre Nosotros</h2>
+        <p class="texto-largo">
+            En <b>Auto Lavados El Chuy</b> llevamos más de 5 años cuidando los carros de Teocaltiche y alrededores.
+            Nuestro equipo está capacitado para lavar todo tipo de vehículos: carros, camionetas, motos y pick-ups.
+            Usamos productos biodegradables que cuidan la pintura y el medio ambiente.
+            <br><br>
+            Nuestro horario es de Lunes a Sábado de 9:00 am a 7:00 pm y Domingo de 10:00 am a 3:00 pm.
+            Puedes llegar sin cita o reservar desde aquí para no esperar.
+        </p>
+    </section>
+
+    <!-- RESERVAR -->
+    <section class="seccion gris" id="reservar">
+        <h2>Reserva tu Lavado</h2>
+        <form class="formulario" onsubmit="reservar(event)">
+            <label>Tu nombre:</label>
+            <input type="text" id="nombre" placeholder="Ejemplo: Jesús Monreal" required>
+
+            <label>Tu teléfono:</label>
+            <input type="tel" placeholder="Ejemplo: 346 123 4567" required>
+
+            <label>Tipo de carro:</label>
+            <select>
+                <option>Carro chico</option>
+                <option>Carro grande</option>
+                <option>Camioneta</option>
+                <option>Moto</option>
+            </select>
+
+            <label>Fecha:</label>
+            <input type="date" required>
+
+            <label>Hora:</label>
+            <input type="time" required>
+
+            <button type="submit" class="btn-principal">Reservar</button>
+        </form>
+        <p id="mensaje" class="mensaje"></p>
+    </section>
+
+    <!-- CONTACTO -->
+    <footer id="contacto">
+        <h3>Auto Lavados El Chuy</h3>
+        <p>📍 Calle Principal #123, Teocaltiche, Jalisco</p>
+        <p>📞 346 123 4567 | ✉️ autolavadoselchuy@gmail.com</p>
+        <p>© 2026 Auto Lavados El Chuy. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        let total = 0;
+        let cantidad = 0;
+        function agregar(nombre, precio) {
+            cantidad++;
+            total += precio;
+            document.getElementById('contador').innerText = cantidad;
+            alert(nombre + " agregado. Total: $" + total + " MXN");
+        }
+        function verCarrito() {
+            alert("Tienes " + cantidad + " productos. Total a pagar: $" + total + " MXN");
+        }
+        function reservar(e) {
+            e.preventDefault();
+            let nombre = document.getElementById('nombre').value;
+            document.getElementById('mensaje').innerText = "¡Gracias " + nombre + "! Tu reserva fue registrada en Auto Lavados El Chuy. Te esperamos.";
+        }
+    </script>
+
+</body>
+</html>
